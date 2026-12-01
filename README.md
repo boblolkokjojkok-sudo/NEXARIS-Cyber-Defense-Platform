@@ -1,148 +1,161 @@
-# NEXARIS — Cyber Defense Platform
+NEXARIS — Cyber Defense Platform
 
-**Observe. Detect. Investigate. Defend.**
+Observe. Detect. Investigate. Defend.
 
-NEXARIS is a Windows-oriented network traffic analysis and defensive security monitoring project built primarily with Python. It combines packet capture and protocol analysis with flow telemetry, security-event processing, investigation workflows, reporting, and desktop interfaces.
+NEXARIS is a Windows-oriented network traffic analysis and defensive security monitoring platform built primarily with Python.
 
-> **Project status:** Personal development project / work in progress. Features and interfaces are evolving. Do not treat generated detections as proof of compromise; validate findings against the underlying telemetry.
+The project combines packet capture, protocol analysis, network telemetry, security-event processing, investigation workflows, reporting, and desktop interfaces.
 
-## Project highlights
+«Project status: Personal development project / Work in Progress (WIP). Features and interfaces are evolving. Generated detections should not be treated as proof of compromise. Always validate findings against the underlying telemetry.»
 
-- Live network packet capture and offline PCAP replay/analysis.
-- Packet, TCP, TLS, QUIC, ARP, IPv6, and application-metadata analysis modules.
+Project Highlights
+
+- Live network packet capture and offline PCAP replay and analysis.
+- Packet and protocol analysis: TCP, TLS, QUIC, ARP, IPv6, and application metadata.
 - Flow, host, process, and traffic statistics.
-- Configurable filters and behavioral baselines.
+- Configurable traffic filters and behavioral baselines.
 - Security-event analysis, correlation, risk scoring, and alert workflows.
 - Investigation timelines, graphs, cases, evidence references, and reports.
-- Local HTTP API intended for communication between the Python engine and desktop clients.
+- Local HTTP API for communication between the Python engine and desktop clients.
 - Privacy-oriented configuration options, including disabled payload storage by default in the example configuration.
 
-The exact capabilities available depend on the selected interface, configuration, operating system, and capture permissions.
+The exact capabilities available depend on the selected network interface, configuration, operating system, and capture permissions.
 
-## Desktop interfaces
+Desktop Interfaces
 
-NEXARIS currently contains two desktop UI implementations:
+NEXARIS currently includes two desktop interface implementations.
 
-### 1. Python Workbench
+1. Python Workbench
 
 - Python 3.13
 - PySide6
 - pyqtgraph
-- Entry point: `NEXARIS_LAUNCHER.py`
-- Main UI implementation: `app/`
+- Launcher: "NEXARIS_LAUNCHER.py"
+- Main UI implementation: "app/"
 
-### 2. C# WPF Desktop
+2. C# WPF Desktop
 
 - C# / WPF
 - .NET 10 for Windows
-- Project: `desktop/NEXARIS.Desktop/`
-- Solution: `desktop/NEXARIS.Desktop.sln`
-- The WPF client communicates with the local Python API on `127.0.0.1:8765` and can start the Python API process when needed.
+- Project: "desktop/NEXARIS.Desktop/"
+- Solution: "desktop/NEXARIS.Desktop.sln"
 
-The two interfaces are included as separate clients over the Python-based monitoring components; they are not two independent packet-analysis engines.
+The WPF client communicates with the local Python API at "127.0.0.1:8765" and can start the Python API process when needed.
 
-## Requirements
+Both interfaces use the Python-based monitoring components. They are separate desktop clients, not independent packet-analysis engines.
 
-- Windows 10/11 (the WPF client is Windows-only).
+Requirements
+
+- Windows 10/11.
 - Python 3.13.
 - Npcap for live packet capture on Windows.
-- .NET 10 SDK to build/run the WPF client.
-- Administrator privileges may be required by Windows/Npcap for live capture, depending on the adapter and system configuration.
+- .NET 10 SDK to build and run the WPF client.
+- Administrator privileges may be required for live packet capture, depending on the network adapter and system configuration.
 
-Offline PCAP analysis does not require capturing live traffic.
+Offline PCAP analysis does not require live packet capture.
 
-## Setup: Python Workbench
+Installation and Setup
 
-Open PowerShell in the repository directory:
+Python Workbench
 
-```powershell
+Open PowerShell in the repository directory.
+
+Create and activate a virtual environment:
+
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+
+Install dependencies:
+
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 pip install -r requirements-workbench.txt
-```
 
-Start the Python desktop interface:
+Start the Python Workbench:
 
-```powershell
 python NEXARIS_LAUNCHER.py
-```
 
-Alternatively, after dependencies are installed, use:
+Alternatively, use the launcher script:
 
-```powershell
 .\START_NEXARIS.bat
-```
 
-## Setup: C# WPF Desktop
+C# WPF Desktop
 
-First complete the Python setup above. Then install the .NET 10 SDK for Windows and run:
+First complete the Python Workbench setup and install the .NET 10 SDK for Windows.
 
-```powershell
+Start the WPF client:
+
 .\START_NEXARIS_WPF.bat
-```
 
-Or launch the solution directly:
+Alternatively, launch the solution directly:
 
-```powershell
 dotnet run --project .\desktop\NEXARIS.Desktop\NEXARIS.Desktop.csproj
-```
 
-The WPF client expects the Python API to be available locally. Its current client configuration targets `http://127.0.0.1:8765`.
+The WPF client expects the local Python API to be available at:
 
-## Configuration
+http://127.0.0.1:8765
 
-- `config.example.json` is the documented starting point for local configuration.
+Configuration and Privacy
+
+- "config.example.json" provides an example configuration.
 - The application may create local configuration, database, audit, and runtime files when launched.
 - Keep machine-specific configuration and runtime data out of version control.
-- Review privacy settings before capturing traffic. Packet captures and logs may contain sensitive network metadata.
+- Review privacy settings before capturing network traffic.
+- Packet captures and logs may contain sensitive network metadata.
 
-Do not commit real PCAP files, database files, local logs, access tokens, API keys, or personal network information.
+Never commit real PCAP files, database files, local logs, access tokens, API keys, or personal network information.
 
-## Repository layout
+Repository Structure
 
-```text
 NEXARIS/
-├── app/                    # Python desktop Workbench and UI components
-├── core/                   # Shared contracts and core definitions
-├── desktop/                # C# WPF desktop client and solution
-├── forensics/              # Forensic-related components
-├── host/                   # Host intelligence components
-├── lab/                    # Lab-related components
-├── network/                # Network analysis components
-├── reports/                # Reporting components
-├── response/               # Response workflow components
-├── rules/                  # Detection and behavioral rules
-├── security/               # Security analysis components
-├── tests/                  # Automated tests
-├── main.py                 # Python engine/API entry point
-├── NEXARIS_LAUNCHER.py     # Python Workbench launcher
-├── config.example.json     # Example configuration
-├── requirements.txt        # Core Python dependencies
+├── app/                       # Python Workbench and UI components
+├── core/                      # Shared contracts and core definitions
+├── desktop/                   # C# WPF desktop client and solution
+├── forensics/                 # Forensic-related components
+├── host/                      # Host intelligence components
+├── lab/                       # Lab-related components
+├── network/                   # Network analysis components
+├── reports/                   # Reporting components
+├── response/                  # Response workflow components
+├── rules/                     # Detection and behavioral rules
+├── security/                  # Security analysis components
+├── tests/                     # Automated tests
+├── main.py                    # Python engine/API entry point
+├── NEXARIS_LAUNCHER.py        # Python Workbench launcher
+├── config.example.json       # Example configuration
+├── requirements.txt          # Core Python dependencies
 └── requirements-workbench.txt # Python UI dependencies
-```
 
-## Testing
+Testing
 
 Install the dependencies required by the test suite, then run:
 
-```powershell
 py -3.13 -m pytest -q
-```
 
-Test results should be reported only for the exact commit and environment in which the tests were executed. No passing-test claim is made by this README.
+Test results should be reported only for the exact commit and environment in which the tests were executed.
 
-## Responsible use
+No passing-test claim is made by this README.
 
-Use NEXARIS only on networks and systems you own or are explicitly authorized to monitor. Follow applicable laws, organizational policies, and privacy requirements. The project is intended for defensive monitoring, learning, and authorized troubleshooting.
+Responsible Use
 
-## License and source availability
+Use NEXARIS only on networks and systems you own or are explicitly authorized to monitor.
 
-This repository is public for viewing and evaluation. **All rights reserved. No license is granted** to use, copy, modify, distribute, sublicense, or create derivative works from this code, except where applicable law grants rights that cannot be excluded. See [`LICENSE`](LICENSE).
+Follow applicable laws, organizational policies, and privacy requirements.
+
+The project is intended for defensive monitoring, learning, and authorized troubleshooting.
+
+License and Source Availability
+
+This repository is public for viewing and evaluation.
+
+All rights reserved. No license is granted to use, copy, modify, distribute, sublicense, or create derivative works from this code, except where applicable law grants rights that cannot be excluded.
+
+See ""LICENSE"" (LICENSE).
 
 Third-party dependencies remain subject to their own licenses and terms.
 
-## Disclaimer
+Disclaimer
 
-NEXARIS is provided for educational and defensive purposes, without warranty. It is not a substitute for a professionally managed security monitoring system or independent incident-response process.
+NEXARIS is provided for educational and defensive purposes, without warranty.
+
+It is not a substitute for a professionally managed security monitoring system or an independent incident-response process.
