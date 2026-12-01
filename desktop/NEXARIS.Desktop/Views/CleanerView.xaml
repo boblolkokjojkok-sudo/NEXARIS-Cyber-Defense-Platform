@@ -1,0 +1,70 @@
+<UserControl x:Class="NEXARIS.Desktop.Views.CleanerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28,24,28,28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="Очистка проекта" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource NexarisText}"/>
+                <TextBlock Text="Безопасное удаление только производных и кэш-файлов · исходники и данные защищены" FontSize="12" Foreground="{StaticResource NexarisMuted}" Margin="0,4,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="↻  Сканировать" Style="{StaticResource SecondaryButton}" Click="Scan_Click" Margin="0,0,8,0"/>
+                <Button Content="⌫  Очистить SAFE" Style="{StaticResource PrimaryButton}" Click="CleanSafe_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="PROJECT ROOT" Style="{StaticResource CardLabel}"/>
+                    <TextBlock x:Name="RootText" Text="Определение…" Foreground="{StaticResource NexarisText}" FontSize="11" Margin="0,5,0,0"/>
+                    <TextBlock x:Name="StatusText" Text="Готово к сканированию" Foreground="{StaticResource NexarisMuted}" FontSize="9" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="22,0,20,0">
+                    <TextBlock Text="КАНДИДАТЫ" Style="{StaticResource CardLabel}"/>
+                    <TextBlock x:Name="CountText" Text="0" Style="{StaticResource ContextValue}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Margin="0,0,20,0">
+                    <TextBlock Text="РАЗМЕР" Style="{StaticResource CardLabel}"/>
+                    <TextBlock x:Name="SizeText" Text="0 B" Style="{StaticResource ContextValue}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="3">
+                    <TextBlock Text="РЕЖИМ" Style="{StaticResource CardLabel}"/>
+                    <TextBlock x:Name="ModeText" Text="SAFE" Style="{StaticResource ContextValue}" Foreground="{StaticResource NexarisAccent2}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource Card}" Padding="8">
+                <DataGrid x:Name="CleanerGrid" Style="{StaticResource NexarisDataGrid}" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ПУТЬ" Binding="{Binding RelativePath}" Width="*"/>
+                        <DataGridTextColumn Header="КАТЕГОРИЯ" Binding="{Binding Category}" Width="180"/>
+                        <DataGridTextColumn Header="РАЗМЕР" Binding="{Binding SizeText}" Width="120"/>
+                        <DataGridCheckBoxColumn Header="DIR" Binding="{Binding IsDirectory}" Width="55" IsReadOnly="True"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+            <Border Grid.Row="1" Background="#081321" BorderBrush="{StaticResource NexarisBorder}" BorderThickness="1" CornerRadius="6" Padding="11" Margin="0,10,0,0">
+                <TextBlock Text="SAFE защищает .git, tests, rules, SQLite DB, PCAP/PCAPNG/CAP и cleanup manifest. DEEP/.venv не удаляются автоматически из этого экрана, пока приложение и Python API работают." Foreground="{StaticResource NexarisMuted}" FontSize="9" TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,60 @@
+<Window x:Class="NEXARIS.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NEXARIS Cyber Defense Platform"
+        Width="1500" Height="920" MinWidth="1180" MinHeight="720"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+    <Border Background="{StaticResource NexarisBackground}" BorderBrush="{StaticResource NexarisBorder}" BorderThickness="1" CornerRadius="10">
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="#060B14" BorderBrush="{StaticResource NexarisBorder}" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid Margin="14,0,8,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse Width="6" Height="6" Fill="{Binding StatusBrush}" Margin="0,0,7,0"/>
+                        <TextBlock Text="NEXARIS" FontSize="12" FontWeight="Bold" Foreground="{StaticResource NexarisText}"/>
+                        <TextBlock Text="  /  CYBER DEFENSE WORKBENCH" FontSize="9" Foreground="{StaticResource NexarisMuted}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="{Binding ConnectionState}" Foreground="{Binding StatusBrush}" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <Button Content="—" Style="{StaticResource WindowButton}" Click="Minimize_Click"/>
+                        <Button Content="□" Style="{StaticResource WindowButton}" Click="Maximize_Click"/>
+                        <Button Content="×" Style="{StaticResource WindowButtonClose}" Click="Close_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="212"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="#070C15" BorderBrush="{StaticResource NexarisBorder}" BorderThickness="0,0,1,0">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top" Margin="14,18,14,12">
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="△" FontSize="22" FontWeight="Bold" Foreground="{StaticResource NexarisAccent}" Margin="0,0,7,0"/><TextBlock Text="NEXARIS" FontSize="23" FontWeight="Bold" Foreground="{StaticResource NexarisAccent2}"/></StackPanel>
+                            <TextBlock Text="CYBER DEFENSE PLATFORM" FontSize="8" Foreground="{StaticResource NexarisMuted}" Margin="1,2,0,0"/>
+                            <Border Background="#091321" BorderBrush="{StaticResource NexarisBorder}" BorderThickness="1" CornerRadius="6" Margin="0,14,0,0" Padding="8,7">
+                                <StackPanel>
+                                    <TextBlock Text="LOCAL SENSOR" FontSize="9" Foreground="{StaticResource NexarisMuted}"/>
+                                    <TextBlock Text="{Binding ConnectionDetail}" FontSize="10" Foreground="{StaticResource NexarisText}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="5,0,5,6">
+                            <ItemsControl ItemsSource="{Binding Navigation}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource NavButton}" Content="{Binding Title}" Click="Navigation_Click"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <StackPanel DockPanel.Dock="Bottom" Margin="13,8,13,14">
+                            <TextBlock Text="{Binding LastUpdated, StringFormat='Синхронизация  {0}'}" Foreground="{StaticResource NexarisMuted}" FontSize="9"/>
+                            <Button Content="↻  Обновить данные" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButton}" Margin="0,9,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <ContentControl x:Name="MainContent" Grid.Column="1"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

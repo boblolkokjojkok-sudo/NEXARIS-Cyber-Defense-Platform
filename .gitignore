@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDEs
+.vscode/
+.idea/
+.vs/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+config.json
+*.local.json
+secrets.*
+
+# Runtime data and captures
+*.log
+*.log.*
+*.tmp
+*.temp
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.pcap
+*.pcapng
+*.cap
+*.wal
+*.shm
+network_analyzer_audit.json
+network_analyzer_audit.jsonl
+
+# Build output
+build/
+dist/
+*.spec.bak
+**/bin/
+**/obj/

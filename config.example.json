@@ -1,0 +1,82 @@
+{
+  "config_version": 13,
+  "baseline": {
+    "warmup_flows": 20,
+    "min_observations": 3
+  },
+  "server_profiles": [],
+  "privacy": {
+    "store_payload": false,
+    "store_process_executable": true,
+    "redact_sensitive_fields": true
+  },
+  "process": {
+    "cache_ttl_seconds": 2.0,
+    "max_history": 5000
+  },
+  "sqlite": {
+    "enabled": true,
+    "path": "network_analyzer.db"
+  },
+  "behavioral_baseline": {
+    "bucket_seconds": 60,
+    "warmup_buckets": 10,
+    "min_observations": 3,
+    "rate_multiplier": 3.0,
+    "detect_new_values": true,
+    "max_entities": 5000,
+    "max_history_buckets": 1440,
+    "alert_cooldown_seconds": 300
+  },
+  "investigation": {
+    "enabled": true,
+    "max_flows_per_case": 500,
+    "max_events_per_case": 500,
+    "payload_storage": false
+  },
+  "evidence": {
+    "include_pcap_reference": true,
+    "include_hashes": true
+  },
+  "risk_engine": {
+    "enabled": true,
+    "high_priority_threshold": 70,
+    "critical_threshold": 90
+  },
+  "performance": {
+    "enabled": true,
+    "memory_telemetry": true,
+    "max_recent_latency": 500
+  },
+  "audit": {
+    "enabled": true,
+    "path": "network_analyzer_audit.jsonl"
+  },
+  "api": {
+    "enabled": false,
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "integrations": {
+    "webhook": {
+      "enabled": false,
+      "url": "",
+      "timeout_seconds": 3
+    }
+  },
+  "capture_pipeline": {"enabled": true, "queue_maxsize": 50000, "workers": 4, "drop_when_full": true},
+  "soc_ui": {
+    "enabled": true,
+    "refresh_seconds": 3,
+    "max_rows": 200
+  },
+  "flow_gc": {"enabled": true, "idle_timeout_seconds": 300, "interval_seconds": 30, "max_remove_per_cycle": 5000},
+  "central_soc": {"enabled": true, "forward_events": false, "url": "", "token": "", "timeout_seconds": 2.0, "max_events": 10000, "max_flows": 10000, "correlation_window_seconds": 120, "ingest_max_bytes": 1048576},
+  "advanced_intelligence": {
+    "rule_builder": true,
+    "playbooks": true,
+    "flow_diff_max_items": 5000,
+    "sensor_registry": true,
+    "sensor_stale_seconds": 60
+  }
+}

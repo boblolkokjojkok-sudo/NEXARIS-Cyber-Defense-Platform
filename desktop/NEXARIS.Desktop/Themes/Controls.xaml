@@ -1,0 +1,214 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style TargetType="Window">
+        <Setter Property="Foreground" Value="{StaticResource NexarisText}"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+    </Style>
+
+    <Style x:Key="NavButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource NexarisMuted}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Padding" Value="11,8"/>
+        <Setter Property="Margin" Value="2,1"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="5"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource NexarisText}"/>
+                <Setter Property="Background" Value="#0D1A2B"/>
+            </Trigger>
+            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource NexarisText}"/>
+                <Setter Property="Background" Value="#12223A"/>
+                <Setter Property="BorderBrush" Value="{StaticResource NexarisAccent2}"/>
+                <Setter Property="BorderThickness" Value="2,0,0,0"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="NexarisComboBox" TargetType="ComboBox">
+        <Setter Property="Foreground" Value="{StaticResource NexarisText}"/>
+        <Setter Property="Background" Value="#081321"/>
+        <Setter Property="BorderBrush" Value="{StaticResource NexarisBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ComboBoxItem">
+                    <Setter Property="Foreground" Value="{StaticResource NexarisText}"/>
+                    <Setter Property="Background" Value="#081321"/>
+                    <Setter Property="BorderBrush" Value="Transparent"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="Padding" Value="10,8"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#12233A"/></Trigger>
+                        <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#183553"/><Setter Property="Foreground" Value="{StaticResource NexarisText}"/></Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <ToggleButton x:Name="DropDownButton" Focusable="False"
+                                      IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                                      ClickMode="Press" Background="{TemplateBinding Background}"
+                                      BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                                <Grid>
+                                    <ContentPresenter x:Name="SelectionContent" Content="{TemplateBinding SelectionBoxItem}"
+                                                      ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" VerticalAlignment="Center"
+                                                      HorizontalAlignment="Left" TextElement.Foreground="{TemplateBinding Foreground}"/>
+                                    <Path HorizontalAlignment="Right" VerticalAlignment="Center" Data="M 0 0 L 5 5 L 10 0"
+                                          Stroke="{StaticResource NexarisMuted}" StrokeThickness="1.4" Margin="8,0,2,0"/>
+                                </Grid>
+                            </Border>
+                        </ToggleButton>
+                        <Popup x:Name="Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
+                               IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Fade">
+                            <Border Background="#081321" BorderBrush="{StaticResource NexarisBorderStrong}" BorderThickness="1"
+                                    CornerRadius="6" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                    MaxHeight="330" Margin="0,4,0,0">
+                                <ScrollViewer CanContentScroll="True" MaxHeight="328">
+                                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger SourceName="DropDownButton" Property="IsMouseOver" Value="True"><Setter TargetName="DropDownButton" Property="Background" Value="#0D1B2D"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.55"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NexarisDataGrid" TargetType="DataGrid">
+        <Setter Property="Background" Value="#07101B"/>
+        <Setter Property="Foreground" Value="{StaticResource NexarisText}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource NexarisBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="#14253A"/>
+        <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
+        <Setter Property="RowBackground" Value="#08121F"/>
+        <Setter Property="AlternatingRowBackground" Value="#0A1523"/>
+        <Setter Property="HeadersVisibility" Value="Column"/>
+        <Setter Property="RowHeaderWidth" Value="0"/>
+        <Setter Property="RowHeight" Value="30"/>
+        <Setter Property="ColumnHeaderHeight" Value="30"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="CanUserDeleteRows" Value="False"/>
+        <Setter Property="CanUserReorderColumns" Value="True"/>
+        <Setter Property="CanUserResizeColumns" Value="True"/>
+        <Setter Property="CanUserSortColumns" Value="True"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="SelectionUnit" Value="FullRow"/>
+        <Setter Property="ColumnHeaderStyle" Value="{DynamicResource NexarisDataGridHeader}"/>
+        <Setter Property="CellStyle" Value="{DynamicResource NexarisDataGridCell}"/>
+        <Setter Property="RowStyle" Value="{DynamicResource NexarisDataGridRow}"/>
+    </Style>
+
+    <Style x:Key="NexarisDataGridHeader" TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="#0C1928"/>
+        <Setter Property="Foreground" Value="{StaticResource NexarisMuted}"/>
+        <Setter Property="BorderBrush" Value="#19314B"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="Padding" Value="9,0"/>
+        <Setter Property="FontSize" Value="8"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+
+    <Style x:Key="NexarisDataGridCell" TargetType="DataGridCell">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource NexarisText}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="9,0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#173A5D"/><Setter Property="Foreground" Value="{StaticResource NexarisText}"/></Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="NexarisDataGridRow" TargetType="DataGridRow">
+        <Setter Property="Background" Value="#08121F"/>
+        <Setter Property="Foreground" Value="{StaticResource NexarisText}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#0E1D2E"/></Trigger>
+            <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#173A5D"/><Setter Property="Foreground" Value="{StaticResource NexarisText}"/></Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SecondaryButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource NexarisText}"/>
+        <Setter Property="Background" Value="#0B1726"/>
+        <Setter Property="BorderBrush" Value="{StaticResource NexarisBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,7"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#11243A"/><Setter Property="BorderBrush" Value="{StaticResource NexarisBorderStrong}"/></Trigger></Style.Triggers>
+    </Style>
+
+    <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="Background" Value="#112D48"/>
+        <Setter Property="BorderBrush" Value="#1688C5"/>
+        <Setter Property="Foreground" Value="{StaticResource NexarisAccent2}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#153B5D"/><Setter Property="BorderBrush" Value="{StaticResource NexarisAccent2}"/></Trigger></Style.Triggers>
+    </Style>
+
+    <Style x:Key="WindowButton" TargetType="Button">
+        <Setter Property="Width" Value="34"/><Setter Property="Height" Value="28"/><Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="{StaticResource NexarisMuted}"/><Setter Property="FontSize" Value="14"/><Setter Property="Cursor" Value="Hand"/>
+        <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#101B2B"/><Setter Property="Foreground" Value="{StaticResource NexarisText}"/></Trigger></Style.Triggers>
+    </Style>
+    <Style x:Key="WindowButtonClose" TargetType="Button" BasedOn="{StaticResource WindowButton}"><Setter Property="Foreground" Value="{StaticResource NexarisDanger}"/></Style>
+
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource NexarisSurface}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource NexarisBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="7"/>
+        <Setter Property="Padding" Value="14"/>
+    </Style>
+    <Style x:Key="MetricCard" TargetType="Border" BasedOn="{StaticResource Card}">
+        <Setter Property="Background" Value="#091524"/>
+        <Setter Property="MinHeight" Value="92"/>
+    </Style>
+    <Style x:Key="TelemetryBanner" TargetType="Border" BasedOn="{StaticResource Card}"><Setter Property="Background" Value="#091727"/><Setter Property="Padding" Value="14"/></Style>
+    <Style x:Key="StatusChip" TargetType="Border"><Setter Property="Background" Value="#091321"/><Setter Property="BorderBrush" Value="{StaticResource NexarisBorder}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="11"/><Setter Property="Padding" Value="9,5"/></Style>
+    <Style x:Key="CardLabel" TargetType="TextBlock"><Setter Property="FontSize" Value="8"/><Setter Property="Foreground" Value="{StaticResource NexarisMuted}"/></Style>
+    <Style x:Key="CardMeta" TargetType="TextBlock"><Setter Property="FontSize" Value="8"/><Setter Property="Foreground" Value="{StaticResource NexarisMuted}"/><Setter Property="Margin" Value="0,4,0,0"/></Style>
+    <Style x:Key="MetricValue" TargetType="TextBlock"><Setter Property="FontSize" Value="23"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="{StaticResource NexarisText}"/><Setter Property="Margin" Value="0,7,0,0"/></Style>
+    <Style x:Key="ContextValue" TargetType="TextBlock"><Setter Property="FontSize" Value="18"/><Setter Property="Foreground" Value="{StaticResource NexarisText}"/><Setter Property="Margin" Value="0,4,0,0"/></Style>
+    <Style x:Key="NexarisProgress" TargetType="ProgressBar"><Setter Property="Foreground" Value="{StaticResource NexarisAccent2}"/><Setter Property="Background" Value="#14263D"/><Setter Property="BorderThickness" Value="0"/></Style>
+</ResourceDictionary>

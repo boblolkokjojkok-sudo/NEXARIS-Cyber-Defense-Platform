@@ -1,0 +1,14 @@
+<UserControl x:Class="NEXARIS.Desktop.Views.PlaceholderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Border Style="{StaticResource Card}" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding Endpoint}" Foreground="{StaticResource NexarisAccent2}" Margin="0,8,0,0"/>
+                <TextBlock Text="Модуль будет подключён к существующему API на следующем этапе. Backend не переписывается." Foreground="{StaticResource NexarisMuted}" TextWrapping="Wrap" Margin="0,14,0,0"/>
+                <TextBlock Text="Данные не генерируются. При отсутствии наблюдаемой информации используется UNKNOWN / NO DATA." Foreground="{StaticResource NexarisMuted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
